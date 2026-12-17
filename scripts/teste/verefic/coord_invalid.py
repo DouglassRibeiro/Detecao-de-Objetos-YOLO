@@ -1,6 +1,6 @@
 from pathlib import Path
 
-split_dir = Path("projeto/Vegetables-Fruits Detection.v5-5.0.yolo26/test")
+split_dir = Path("projeto/fruit detector.v5i.yolo26/test")
 labels_dir = split_dir / "labels"
 invalid_format = []
 quant = 0
@@ -32,7 +32,7 @@ for fname, line_num, col_count, raw_text in invalid_format[:10]:
     
 print(f"\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =")
 
-split_dir = Path("projeto/Vegetables-Fruits Detection.v5-5.0.yolo26/train")
+split_dir = Path("projeto/fruit detector.v5i.yolo26/train")
 labels_dir = split_dir / "labels"
 invalid_format.clear()
 quant = 0
@@ -65,7 +65,7 @@ for fname, line_num, col_count, raw_text in invalid_format[:10]:
 
 print(f"\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =")
 
-split_dir = Path("projeto/Vegetables-Fruits Detection.v5-5.0.yolo26/valid")
+split_dir = Path("projeto/fruit detector.v5i.yolo26/valid")
 labels_dir = split_dir / "labels"
 invalid_format.clear()
 quant = 0

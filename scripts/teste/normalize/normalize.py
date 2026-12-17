@@ -2,8 +2,8 @@ from pathlib import Path
 import shutil
 import yaml
 
-SRC_DIR = Path("projeto/Vegetables-Fruits Detection.v5-5.0.yolo26")
-DST_DIR = Path("projeto/dataset_yolo26_preparado")
+SRC_DIR = Path("projeto/fruit detector.v5i.yolo26")
+DST_DIR = Path("projeto/fruit detector.v5i.yolo26_preparado")
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
 

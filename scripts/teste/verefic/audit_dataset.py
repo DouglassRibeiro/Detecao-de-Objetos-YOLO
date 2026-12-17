@@ -2,7 +2,7 @@ from collections import Counter
 from pathlib import Path
 import yaml
 
-DATASET_DIR = Path("projeto/Vegetables-Fruits Detection.v5-5.0.yolo26") 
+DATASET_DIR = Path("projeto/fruit detector.v5i.yolo26") 
 yaml_path = DATASET_DIR / "data.yaml"
 
 with yaml_path.open("r", encoding="utf-8") as f:

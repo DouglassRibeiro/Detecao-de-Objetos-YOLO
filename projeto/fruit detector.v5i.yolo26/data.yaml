@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 10
+names: ['Apple', 'Banana', 'Grape', 'Lemon', 'Mango', 'Orange', 'Peach', 'Pear', 'Pomegranate', 'Strawberry']
+
+roboflow:
+  workspace: mywork-qel4b
+  project: fruit-detector-n9ajo
+  version: 5
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/mywork-qel4b/fruit-detector-n9ajo/dataset/5

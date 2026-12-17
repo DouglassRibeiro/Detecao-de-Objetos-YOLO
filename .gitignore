@@ -5,8 +5,8 @@ projeto/*
 
 !projeto/*.py
 
-!projeto/Vegetables-Fruits Detection.v5-5.0.yolo26/
-projeto/Vegetables-Fruits Detection.v5-5.0.yolo26/*
+!projeto/fruit detector.v5i.yolo26/
+projeto/fruit detector.v5i.yolo26/*
 
-!projeto/Vegetables-Fruits Detection.v5-5.0.yolo26/*.yaml
-!projeto/Vegetables-Fruits Detection.v5-5.0.yolo26/*.txt
+!projeto/fruit detector.v5i.yolo26/*.yaml
+!projeto/fruit detector.v5i.yolo26/*.txt
