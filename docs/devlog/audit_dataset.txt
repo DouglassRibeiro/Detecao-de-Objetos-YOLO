@@ -1,5 +1,0 @@
-coordenadas fora de 0 e 1 impossibilitando a medição de novos exemplos
-além de valores incompatíveis com o total
-testar outro dataset
-coordenadas quebradas
-Inspecionar as coordenadas inválidas

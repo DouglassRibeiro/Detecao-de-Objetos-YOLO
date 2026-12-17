@@ -1,0 +1,12 @@
+audit_dataset.py
+
+coordenadas fora de 0 e 1 impossibilitando a medição de novos exemplos
+além de valores incompatíveis com o total
+testar outro dataset seria uma opção porém queria validar esse
+coordenadas quebradas
+Inspecionar as coordenadas inválidas
+
+coord_invalid.py
+
+aparatemente estou mexendo com arquivos .txt também que possui o padrão de 5 valores entre seus dados
+bagunçados mais com valor
