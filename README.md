@@ -9,7 +9,7 @@
 2. Quantas imagens existem em cada *split*.
 3. Se há arquivos `.txt` faltando, vazios ou coordenadas fora do intervalo normalizado `[0.0, 1.0]`.
 
-[scripts/audit_dataset01.py](scripts/audit_dataset01.py)
+[scripts/audit_dataset.py](scripts/audit_dataset01.py)
 
 ```python
 Classes declaradas (nc=10): {0: 'apple', 1: 'banana', 2: 'carrot', 3: 'cucumber', 4: 'lemon', 5: 'onion', 6: 'orange', 7: 'pepper', 8: 'potato', 9: 'tomato'}

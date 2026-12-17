@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 10
+names: ['apple', 'banana', 'carrot', 'cucumber', 'lemon', 'onion', 'orange', 'pepper', 'potato', 'tomato']
+
+roboflow:
+  workspace: lideiras-6pjhg
+  project: vegetables-fruits-detection
+  version: 5
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/lideiras-6pjhg/vegetables-fruits-detection/dataset/5

@@ -95,4 +95,3 @@ for txt_path in labels_dir.glob("*.txt"):
 print('\nPrimeiras 10 ocorrências:')
 for fname, line_num, col_count, raw_text in invalid_format[:10]:
     print(f"\n  {fname} (linha {line_num}, {col_count} colunas): {raw_text}")
-
