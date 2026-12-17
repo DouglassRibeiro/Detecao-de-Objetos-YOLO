@@ -1,6 +1,4 @@
-# Vegetables-Fruits Detection.v5-5.0.yolo26<br><br>
-
-## YOLO26:
+# YOLO26:
 
 ### No início foi estudado o dataset [Vegetables-Fruits Detection.v5-5.0.yolo26](https://universe.roboflow.com/lideiras-6pjhg/vegetables-fruits-detection/dataset/5) porém por diversas inconsistências o dataset principal foi alterado para [fruit-detector Computer Vision Model](https://universe.roboflow.com/mywork-xaxr2/fruit-detector-yahev/dataset/10) com 17517 imagens YOLO26 2024-08-19
 
