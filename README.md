@@ -9,7 +9,7 @@
 2. Quantas imagens existem em cada *split*.
 3. Se há arquivos `.txt` faltando, vazios ou coordenadas fora do intervalo normalizado `[0.0, 1.0]`.
 
-[scripts/audit_dataset.py](scripts/audit_dataset.py)
+[scripts/teste/verefic/audit_dataset.py](scripts/teste/verefic/audit_dataset.py)
 
 ```python
 Classes declaradas (nc=10): {0: 'Apple', 1: 'Banana', 2: 'Grape', 3: 'Lemon', 4: 'Mango', 5: 'Orange', 6: 'Peach', 7: 'Pear', 8: 'Pomegranate', 9: 'Strawberry'}
@@ -56,6 +56,6 @@ Imagens: 1733 | Sem .txt: 0 | .txt vazio: 0 | Coordenadas inválidas: 0
 
 - ↑ Provavelmente temos 1 problema de saída o qual não traz uma grande interferencia.
   - Nisso foi definida 1 coordenada invalida mais não fora de escala
-    - [scripts/coord_invalid_train.py](scripts/coord_invalid.py)
+    - [scripts/teste/verefic/coord_invalid.py](scripts/teste/verefic/coord_invalid.py)
     - Linhas invalidas tendo 11650 em TRAIN, 5012 em VALID além de 1733 em TEST, mesmo assim com segmentos normais e possuindo caixas dentro do padrão.
       - Praticamente todos possuem seu padrão de 5 valores (classe cx cy w h)

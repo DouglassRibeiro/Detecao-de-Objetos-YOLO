@@ -11,4 +11,6 @@ projeto/fruit detector.v5i.yolo26/*
 !projeto/fruit detector.v5i.yolo26/*.yaml
 !projeto/fruit detector.v5i.yolo26/*.txt
 
-outputs/
+runs/
+
+yolo26n.pt
