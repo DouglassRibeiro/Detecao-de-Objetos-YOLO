@@ -8,11 +8,11 @@ def main() -> None:
 
     model.train(
         data=str(data_yaml.resolve()),
-        epochs=30,
-        imgsz=640,
-        batch=16,
-        device=0,          # no meu caso usei a GPU NVIDIA RTX 3050
-        workers=4,
+        epochs=30,      # épocas de treino
+        imgsz=640,      # resolução em que a imagem entra na rede  
+        batch=16,       # quantas imagens são processadas por vez na GPU
+        device=0,       # no meu caso usei a GPU NVIDIA RTX 3050
+        workers=4,      # processos paralelos
         project="runs/detect",
         name="yolo26_fruits_baseline",
         exist_ok=True,
