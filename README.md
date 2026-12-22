@@ -4,7 +4,7 @@
 
 ![print roboflow.com](docs/image/fruit-detector%20-%20v10%202024-08-19%203%2008pm.png)
 
-## script temporario para inspecionar:
+## script a se inspecionar:
 1. O conteúdo de `data.yaml`
 2. Quantas imagens existem em cada *split*.
 3. Se há arquivos `.txt` faltando, vazios ou coordenadas fora do intervalo normalizado `[0.0, 1.0]`.
@@ -59,3 +59,84 @@ Imagens: 1733 | Sem .txt: 0 | .txt vazio: 0 | Coordenadas inválidas: 0
     - [scripts/teste/verefic/coord_invalid.py](scripts/teste/verefic/coord_invalid.py)
     - Linhas invalidas tendo 11650 em TRAIN, 5012 em VALID além de 1733 em TEST, mesmo assim com segmentos normais e possuindo caixas dentro do padrão.
       - Praticamente todos possuem seu padrão de 5 valores (classe cx cy w h)
+
+# train_yolo26n.py
+
+## Teste YOLO com seus hiperparâmetros de configuração já definindo como o treino vai acontecer > `model.train(...`
+
+```python
+from pathlib import Path
+from ultralytics import YOLO # se for em no Windows por exemplo instale PyToch com cuda pra garantir que ele use a GPU
+
+
+def main() -> None:
+    data_yaml = Path("projeto/fruit detector.v5i.yolo26_preparado/data.yaml")
+    model = YOLO("yolo26n.pt")  # ou "yolo26s.pt" se quiser testar um porte acima
+
+    model.train(
+        data=str(data_yaml.resolve()),
+        epochs=30,      # épocas de treino
+        imgsz=640,      # resolução em que a imagem entra na rede  
+        batch=16,       # quantas imagens são processadas por vez na GPU
+        device=0,       # no meu caso usei a GPU NVIDIA RTX 3050
+        workers=4,      # processos paralelos
+        project="runs/detect",
+        name="yolo26_fruits_baseline",
+        exist_ok=True,
+    )
+
+    metrics = model.val(data=str(data_yaml.resolve()), split="val") # O YOLO acaba cuidando do trabalho
+    print("mAP50:", metrics.box.map50)
+    print("mAP50-95:", metrics.box.map)
+
+
+if __name__ == "__main__":  
+    main()
+```
+<br> <br>
+- O qual trouxe uma magem de acerto até que favoravel <br> <br>
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v1/dados/confusion_matrix_normalized.svg)
+<br> <br>
+- Mas preciso ver o por que de algumas confuções aparenteme obvias a nossa analise mais confusa nesse modelo <br> <br>
+![val_batch1_pred.jpg](docs/experimentos/baseline_v1/image_confusao/val_batch1_pred.jpg)
+
+# train_yolo26s.py
+
+## Testando um porte maior do modelo:
+
+```python
+from pathlib import Path
+from ultralytics import YOLO # se for em no Windows por exemplo instale PyToch com cuda pra garantir que ele use a GPU
+
+
+def main() -> None:
+    data_yaml = Path("projeto/fruit detector.v5i.yolo26_preparado/data.yaml")
+    model = YOLO("yolo26s.pt") 
+
+    model.train(
+        data=str(data_yaml.resolve()),
+        epochs=30,      # épocas de treino
+        imgsz=640,      # resolução em que a imagem entra na rede  
+        batch=16,       # quantas imagens são processadas por vez na GPU
+        device=0,       # no meu caso usei a GPU NVIDIA RTX 3050
+        workers=4,      # processos paralelos
+        project="runs/detect",
+        name="yolo26_fruits_baseline",
+        exist_ok=True,
+    )
+
+    metrics = model.val(data=str(data_yaml.resolve()), split="val") # O YOLO acaba cuidando do trabalho
+    print("mAP50:", metrics.box.map50)
+    print("mAP50-95:", metrics.box.map)
+
+
+if __name__ == "__main__":  
+    main()
+```
+
+<br> <br>
+- Acabou trazendo uma margem de acerto sem tanta variação, melhorando mais muito pouco tendo seu tempo de treino triplicado <br> <br> 
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v2/dados/confusion_matrix_normalized.svg)
+<br> <br>
+- praticamente a confuções continua apesar de pequenas variações <br> <br>
+![val_batch2_pred.jpg](docs/experimentos/baseline_v2/image_confusao/val_batch2_pred.jpg)
