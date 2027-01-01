@@ -60,9 +60,10 @@ Imagens: 1733 | Sem .txt: 0 | .txt vazio: 0 | Coordenadas inválidas: 0
     - Linhas invalidas tendo 11650 em TRAIN, 5012 em VALID além de 1733 em TEST, mesmo assim com segmentos normais e possuindo caixas dentro do padrão.
       - Praticamente todos possuem seu padrão de 5 valores (classe cx cy w h)
 
-# train_yolo26n.py
+# train_yolo26n.py > .pt
 
 ## Teste YOLO com seus hiperparâmetros de configuração já definindo como o treino vai acontecer > `model.train(...`
+## Com pré treinamento COCO - padrão no YOLO26
 
 ```python
 from pathlib import Path
@@ -95,12 +96,12 @@ if __name__ == "__main__":
 ```
 <br> <br>
 - O qual trouxe uma magem de acerto até que favoravel <br> <br>
-![confusion_matrix_normalized.svg](docs/experimentos/baseline_v1/dados/confusion_matrix_normalized.svg)
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v1_yolo26n_pt/dados/confusion_matrix_normalized.svg)
 <br> <br>
 - Mas preciso ver o por que de algumas confuções aparenteme obvias a nossa analise mais confusa nesse modelo <br> <br>
-![val_batch1_pred.jpg](docs/experimentos/baseline_v1/image_confusao/val_batch1_pred.jpg)
+![val_batch1_pred.jpg](docs/experimentos/baseline_v1_yolo26n_pt/image_confusao/val_batch1_pred.jpg)
 
-# train_yolo26s.py
+# train_yolo26s.py > .pt
 
 ## Testando um porte maior do modelo:
 
@@ -135,8 +136,107 @@ if __name__ == "__main__":
 ```
 
 <br> <br>
-- Acabou trazendo uma margem de acerto sem tanta variação, melhorando mais muito pouco tendo seu tempo de treino triplicado <br> <br> 
-![confusion_matrix_normalized.svg](docs/experimentos/baseline_v2/dados/confusion_matrix_normalized.svg)
+- Treinar a partir do .yaml (pesos aleatórios, sem pré-treino COCO) confirmou na prática exatamente o valor do transfer learning nesse dataset: o modelo levou praticamente o mesmo tempo de GPU, mas perdeu bastante desempenho geral e aumentou a confusão entre classes
+. <br> <br> 
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v3_yolo26n_yaml/dados/confusion_matrix_normalized.svg)
 <br> <br>
 - praticamente a confuções continua apesar de pequenas variações <br> <br>
-![val_batch2_pred.jpg](docs/experimentos/baseline_v2/image_confusao/val_batch2_pred.jpg)
+![val_batch2_pred.jpg](docs/experimentos/baseline_v3_yolo26n_yaml/image_confusao/val_batch1_pred.jpg)
+<br><br><br>
+
+# Também foi feito testes .yaml (pesos aleatórios, sem pré-treino COCO)
+
+# train_yolo26n.py > .yaml
+
+```python
+from pathlib import Path
+from ultralytics import YOLO # se for em no Windows por exemplo instale PyToch com cuda pra garantir que ele use a GPU
+
+
+def main() -> None:
+    data_yaml = Path("projeto/fruit detector.v5i.yolo26_preparado/data.yaml")
+    model = YOLO("yolo26n.yaml") # .yaml < yolo26n sem pré treinamento
+    
+    model.train(
+        data=str(data_yaml.resolve()),
+        epochs=30,      # épocas de treino
+        imgsz=640,      # resolução em que a imagem entra na rede  
+        batch=16,       # quantas imagens são processadas por vez na GPU
+        device=0,       # no meu caso usei a GPU NVIDIA RTX 3050
+        workers=4,      # processos paralelos
+        project="runs/detect",
+        name="yolo26_fruits_baseline",
+        exist_ok=True,
+    )
+
+    metrics = model.val(data=str(data_yaml.resolve()), split="val") # O YOLO acaba cuidando do trabalho
+    print("mAP50:", metrics.box.map50)
+    print("mAP50-95:", metrics.box.map)
+
+
+if __name__ == "__main__":  
+    main()
+# yolo26s.pt possui mais parâmetros para absorver detalhes finos - tanto que é mais pesado  
+```
+<br> <br>
+- Posso até ter achado melhor no começo porém ficou explicito que virou uma bagunça <br> <br> 
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v4_yolo26s_yaml/dados/confusion_matrix_normalized.svg)
+<br> <br>
+- praticamente a confuções continua apesar de pequenas variações <br> <br>
+![val_batch2_pred.jpg](docs/experimentos/baseline_v4_yolo26s_yaml/image_confusao/val_batch2_pred.jpg)
+<br><br><br>
+
+
+# train_yolo26n.py > .yaml
+
+``` python
+from pathlib import Path
+from ultralytics import YOLO # se for em no Windows por exemplo instale PyToch com cuda pra garantir que ele use a GPU
+
+
+def main() -> None:
+    data_yaml = Path("projeto/fruit detector.v5i.yolo26_preparado/data.yaml")
+    model = YOLO("yolo26n.yaml") # .yaml < yolo26n sem pré treinamento
+    
+    model.train(
+        data=str(data_yaml.resolve()),
+        epochs=30,      # épocas de treino
+        imgsz=640,      # resolução em que a imagem entra na rede  
+        batch=16,       # quantas imagens são processadas por vez na GPU
+        device=0,       # no meu caso usei a GPU NVIDIA RTX 3050
+        workers=4,      # processos paralelos
+        project="runs/detect",
+        name="yolo26_fruits_baseline",
+        exist_ok=True,
+    )
+
+    metrics = model.val(data=str(data_yaml.resolve()), split="val") # O YOLO acaba cuidando do trabalho
+    print("mAP50:", metrics.box.map50)
+    print("mAP50-95:", metrics.box.map)
+
+
+if __name__ == "__main__":  
+    main()
+
+# yolo26s.pt possui mais parâmetros para absorver detalhes finos - tanto que é mais pesado  
+```
+
+- Queda forte nas métricas: Sem os pesos do COCO, o mAP@50 caiu ~16,5 pontos percentuais no n (0.8007 → 0.6353) e ~13,4 pontos no s (0.8022 → 0.6678), e o mAP@50-95 despencou ainda mais. Em 30 épocas, a rede não teve tempo nem dados suficientes para aprender do zero bordas, texturas, iluminação e geometria que o pré-treino já trazia prontos.
+
+<br>
+
+- Surgimento de "acertos inéditos" e confusões bizarras: O modelo do zero errou até o que o pré-treinado acertava fácil - classificando maçãs como Peach 0.3, Grape 0.3 (nas folhas verdes!) e várias como Pomegranate. Ao mesmo tempo, na maçã alongada (linha 3, coluna 2), o yolo26n.yaml chutou Apple 0.7 onde os pré-treinados disseram Pomegranate 0.8/0.9 — isso acontece porque, estando ainda subtreinado (loss de classe bem mais alta), o modelo não fixou aquele viés específico de forma/cor ainda.
+
+<br>
+
+- E apesar de um teste levando praticamente o mesmo tempo, não se da pra treinar do zero quando temos apenas ~11 mil imagens e 30 épocas disponíveis. (pesos pré-treinados do COCO continuam relevantes)
+
+### Comparação direta dos 4 treinos (`30 épocas`, `imgsz=640`, `batch=16`)
+
+| Modelo | Origem dos pesos | Tempo | Precision | Recall | mAP@50 (melhor) | mAP@50-95 (melhor) | val/cls_loss |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`yolo26n.pt`** | Pré-treinado (COCO) | 67,3 min | 0.7874 | 0.7513 | **0.8007** (ép. 28) | **0.6348** (ép. 28) | 0.9276 |
+| **`yolo26s.pt`** | Pré-treinado (COCO) | 124,6 min | 0.7902 | 0.7543 | **0.8022** (ép. 29) | **0.6409** (ép. 29) | 0.8773 |
+| **`yolo26n.yaml`** | Do zero (sem COCO) | 63,9 min | 0.6696 | 0.6041 | 0.6353 (ép. 30) | 0.4651 (ép. 30) | 1.3991 |
+| **`yolo26s.yaml`** | Do zero (sem COCO) | 124,6 min | 0.6815 | 0.6322 | 0.6678 (ép. 28) | 0.5018 (ép. 30) | 1.2949 |
+```

@@ -25,3 +25,5 @@ def main() -> None:
 
 if __name__ == "__main__":  
     main()
+
+# yolo26s.pt possui mais parâmetros para absorver detalhes finos - tanto que é mais pesado  
