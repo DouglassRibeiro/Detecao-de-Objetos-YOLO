@@ -134,15 +134,14 @@ def main() -> None:
 if __name__ == "__main__":  
     main()
 ```
-
 <br> <br>
-- Treinar a partir do .yaml (pesos aleatórios, sem pré-treino COCO) confirmou na prática exatamente o valor do transfer learning nesse dataset: o modelo levou praticamente o mesmo tempo de GPU, mas perdeu bastante desempenho geral e aumentou a confusão entre classes
-. <br> <br> 
-![confusion_matrix_normalized.svg](docs/experimentos/baseline_v3_yolo26n_yaml/dados/confusion_matrix_normalized.svg)
+- Acabou trazendo uma margem de acerto sem tanta variação, melhorando mais muito pouco tendo seu tempo de treino triplicado <br> <br> 
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v2_yolo26s_pt/dados/confusion_matrix_normalized.svg)
 <br> <br>
 - praticamente a confuções continua apesar de pequenas variações <br> <br>
-![val_batch2_pred.jpg](docs/experimentos/baseline_v3_yolo26n_yaml/image_confusao/val_batch1_pred.jpg)
-<br><br><br>
+![val_batch2_pred.jpg](docs/experimentos/baseline_v2_yolo26s_pt/image_confusao/val_batch2_pred.jpg)
+
+<br><br>
 
 # Também foi feito testes .yaml (pesos aleatórios, sem pré-treino COCO)
 
@@ -179,11 +178,12 @@ if __name__ == "__main__":
 # yolo26s.pt possui mais parâmetros para absorver detalhes finos - tanto que é mais pesado  
 ```
 <br> <br>
-- Posso até ter achado melhor no começo porém ficou explicito que virou uma bagunça <br> <br> 
-![confusion_matrix_normalized.svg](docs/experimentos/baseline_v4_yolo26s_yaml/dados/confusion_matrix_normalized.svg)
+- Treinar a partir do .yaml (pesos aleatórios, sem pré-treino COCO) confirmou na prática exatamente o valor do transfer learning nesse dataset: o modelo levou praticamente o mesmo tempo de GPU, mas perdeu bastante desempenho geral e aumentou a confusão entre classes
+. <br> <br> 
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v3_yolo26n_yaml/dados/confusion_matrix_normalized.svg)
 <br> <br>
 - praticamente a confuções continua apesar de pequenas variações <br> <br>
-![val_batch2_pred.jpg](docs/experimentos/baseline_v4_yolo26s_yaml/image_confusao/val_batch2_pred.jpg)
+![val_batch2_pred.jpg](docs/experimentos/baseline_v3_yolo26n_yaml/image_confusao/val_batch1_pred.jpg)
 <br><br><br>
 
 
@@ -227,9 +227,22 @@ if __name__ == "__main__":
 
 - Surgimento de "acertos inéditos" e confusões bizarras: O modelo do zero errou até o que o pré-treinado acertava fácil - classificando maçãs como Peach 0.3, Grape 0.3 (nas folhas verdes!) e várias como Pomegranate. Ao mesmo tempo, na maçã alongada (linha 3, coluna 2), o yolo26n.yaml chutou Apple 0.7 onde os pré-treinados disseram Pomegranate 0.8/0.9 — isso acontece porque, estando ainda subtreinado (loss de classe bem mais alta), o modelo não fixou aquele viés específico de forma/cor ainda.
 
+
+<br> <br>
+- Posso até ter achado melhor no começo porém ficou explicito que virou uma bagunça <br> <br> 
+![confusion_matrix_normalized.svg](docs/experimentos/baseline_v4_yolo26s_yaml/dados/confusion_matrix_normalized.svg)
+<br> <br>
+- praticamente a confuções continua apesar de pequenas variações <br> <br>
+![val_batch2_pred.jpg](docs/experimentos/baseline_v4_yolo26s_yaml/image_confusao/val_batch2_pred.jpg)
+<br><br><br>
+
+
 <br>
 
 - E apesar de um teste levando praticamente o mesmo tempo, não se da pra treinar do zero quando temos apenas ~11 mil imagens e 30 épocas disponíveis. (pesos pré-treinados do COCO continuam relevantes)
+
+
+
 
 ### Comparação direta dos 4 treinos (`30 épocas`, `imgsz=640`, `batch=16`)
 
